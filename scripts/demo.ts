@@ -11,7 +11,7 @@ const CONFIRMATIONS = 3;
 const API = 'http://127.0.0.1:4200';
 
 // The chain starts twelve days ago, so the seeded agreements have a past and the clock ends up at now.
-const { rpcUrl, stop: stopChain } = await startLocalChain({
+const { rpcUrl } = await startLocalChain({
   port: 8547,
   startAt: new Date(Date.now() - 12 * DAY * 1000),
   blockIntervalMs: 2000,
@@ -59,11 +59,6 @@ API docs  ${API}/docs
 Chain     ${rpcUrl}   escrow ${escrow}
 
 Ctrl+C stops everything.`);
-
-process.once('SIGINT', () => {
-  receiver.stop();
-  void Promise.all([page.close(), api.close(), stopChain()]).then(() => process.exit());
-});
 
 async function seed() {
   for (const { address } of [accounts.client, accounts.payee]) {
