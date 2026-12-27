@@ -5,7 +5,7 @@
 
 Milestone payments in USDC, with the backend a web product needs around them. A client funds the whole job up front. The payee gets each milestone when the client accepts it, or when the client says nothing for the agreed number of days. If they disagree, a named arbiter splits that one milestone and the rest carries on.
 
-It's a demo project. The contract hasn't been audited and isn't deployed anywhere, so don't put real money in it.
+It's a personal project. The contract hasn't been audited and isn't deployed anywhere, so don't put real money in it.
 
 ![An agreement as the client sees it](docs/screenshots/client.png)
 
