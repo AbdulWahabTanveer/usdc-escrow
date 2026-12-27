@@ -2,7 +2,8 @@ import { accounts } from '@usdc-escrow/contracts/local';
 import { escrowAbi, usdcAbi } from '@usdc-escrow/contracts/abi';
 import { keccak256, stringToBytes, type TypedDataDefinition } from 'viem';
 import { afterAll, beforeAll, expect, test } from 'vitest';
-import { draftBody, startApp, type AgreementView, type TestApp, type User } from './harness.js';
+import { draftBody, startApp, type TestApp } from './harness.js';
+import type { AgreementView, User } from './user.js';
 
 const DAY = 86_400;
 let app: TestApp;

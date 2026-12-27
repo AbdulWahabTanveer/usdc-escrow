@@ -58,6 +58,7 @@ export async function applyEvent(tx: Sql, event: EscrowEvent, blockTime: bigint)
     onchainId: event.args.agreementId.toString(),
     transactionHash: event.transactionHash,
     blockNumber: Number(event.blockNumber),
+    logIndex: event.logIndex,
   });
 }
 

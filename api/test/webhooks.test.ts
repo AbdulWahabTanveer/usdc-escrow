@@ -6,7 +6,8 @@ import { startReceiver, verify } from '../examples/webhook-receiver.ts';
 import { loadConfig } from '../src/config.js';
 import { post, publicOnlyLookup, urlProblem } from '../src/webhooks/safe-request.js';
 import { signedHeaders } from '../src/webhooks/signature.js';
-import { draftBody, startApp, type AgreementView, type TestApp, type User } from './harness.js';
+import { draftBody, startApp, type TestApp } from './harness.js';
+import type { AgreementView, User } from './user.js';
 
 interface Delivery {
   id: string;

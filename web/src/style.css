@@ -1,0 +1,480 @@
+:root {
+  --ink: #14201c;
+  --quiet: #5a6964;
+  --line: #d5dedb;
+  --rail: #eef3f1;
+  --paid: #1d6f5c;
+  --open: #2b5fd9;
+  --review: #e0a526;
+  --dispute: #c2391f;
+  --back: #9fb0aa;
+  color-scheme: light;
+  font:
+    16px/1.5 'Instrument Sans Variable',
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p,
+ul,
+ol,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 1rem;
+}
+.quiet {
+  color: var(--quiet);
+  font-size: 0.9rem;
+}
+.lead {
+  margin-top: 0.6rem;
+  max-width: 62ch;
+  color: var(--quiet);
+}
+.error:empty {
+  display: none;
+}
+.error {
+  margin: 1rem 0;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--dispute);
+  color: #98270f;
+}
+.notice {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--back);
+  border-radius: 4px;
+  background: #fff;
+}
+button {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--ink);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button.primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+button.primary:hover {
+  background: #2c3f38;
+}
+button.plain {
+  border-color: transparent;
+  background: none;
+  text-decoration: underline;
+  text-decoration-color: var(--back);
+  text-underline-offset: 3px;
+}
+input,
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 2.5rem;
+  margin-top: 0.25rem;
+  padding: 0.4rem 0.6rem;
+  font-weight: 400;
+}
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+:focus-visible {
+  outline: 3px solid var(--open);
+  outline-offset: 2px;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+}
+.wordmark svg {
+  width: 1.1rem;
+}
+
+.signin {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 14vh, 9rem) 1.25rem 3rem;
+}
+.signin h1 {
+  margin-top: 3rem;
+  font-size: clamp(2.1rem, 7vw, 3.2rem);
+}
+.signin .lead {
+  font-size: 1.1rem;
+}
+.signin h2 {
+  margin: 2.5rem 0 0.75rem;
+}
+.wallets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.workspace {
+  display: grid;
+  grid-template: auto auto 1fr / 19rem 1fr;
+  min-height: 100vh;
+}
+.workspace > header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.workspace > header .wordmark {
+  margin-right: auto;
+}
+.workspace > .error {
+  grid-column: 1 / -1;
+  margin: 1rem 1.5rem;
+}
+.account {
+  display: grid;
+  text-align: right;
+  line-height: 1.3;
+}
+.workspace > nav {
+  grid-column: 1;
+  grid-row: 3;
+  padding: 1.25rem 0.75rem;
+  background: var(--rail);
+}
+.workspace > main {
+  grid-row: 3;
+  width: 100%;
+  max-width: 54rem;
+  padding: 2.25rem clamp(1.25rem, 5vw, 4rem) 5rem;
+}
+nav .new {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+nav li button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 0.75rem;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-color: transparent;
+  background: none;
+  text-align: left;
+  font-weight: 400;
+}
+nav li button .quiet {
+  grid-column: 1 / -1;
+}
+nav li .quiet::first-letter {
+  text-transform: uppercase;
+}
+nav li button[aria-current] {
+  background: #fff;
+  border-color: var(--line);
+}
+
+.money {
+  margin-top: 2rem;
+}
+.figure {
+  font-size: clamp(2.4rem, 8vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.figure small {
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+.figure + p {
+  margin-top: 0.4rem;
+  color: var(--quiet);
+}
+.bar {
+  display: flex;
+  gap: 3px;
+  height: 1.75rem;
+  margin-top: 1rem;
+}
+.bar span {
+  flex: 0 1 0;
+  min-width: 6px;
+}
+/* One colour per outcome, used by the bar and the marks. Shape or fill differs too. */
+.planned {
+  box-shadow: inset 0 0 0 2px var(--back);
+}
+.funded {
+  background: color-mix(in srgb, var(--open) 35%, white);
+}
+.started {
+  background: var(--open);
+}
+.delivered {
+  background: var(--review);
+}
+.disputed {
+  background: repeating-linear-gradient(135deg, var(--dispute) 0 5px, #e58a78 5px 8px);
+}
+.released,
+.resolved {
+  background: var(--paid);
+}
+.refunded,
+.cancelled {
+  background: repeating-linear-gradient(135deg, var(--back) 0 2px, white 2px 6px);
+  box-shadow: inset 0 0 0 1px var(--back);
+}
+
+.callout {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--rail);
+}
+.callout p {
+  flex: 1;
+}
+.callout button {
+  flex-shrink: 0;
+}
+
+.milestones {
+  margin: 2rem 0;
+  border-top: 1px solid var(--ink);
+}
+.milestones li {
+  display: grid;
+  grid-template-columns: 1rem 1fr auto;
+  gap: 0.1rem 0.9rem;
+  align-items: baseline;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.mark {
+  align-self: center;
+  width: 1rem;
+  height: 1rem;
+}
+.amount {
+  font-weight: 600;
+}
+.milestones p {
+  grid-column: 2 / -1;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.6rem;
+}
+.actions:empty {
+  display: none;
+}
+.milestones .actions {
+  grid-column: 2 / -1;
+  margin-top: 0.6rem;
+}
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.6rem;
+}
+.split input {
+  width: 13rem;
+}
+
+summary {
+  padding: 0.5rem 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+details p {
+  max-width: 60ch;
+  margin-bottom: 0.75rem;
+}
+pre {
+  padding: 0.75rem;
+  background: var(--rail);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+.columns > section {
+  min-width: 0;
+}
+.columns h2 {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--ink);
+}
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1.25rem;
+  padding: 0.75rem 0;
+  font-size: 0.95rem;
+}
+dt {
+  color: var(--quiet);
+}
+.columns h2 + .quiet {
+  padding-top: 0.75rem;
+}
+.activity li {
+  display: grid;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.draft {
+  display: grid;
+  gap: 1.25rem;
+}
+.draft .lead {
+  margin-top: -0.75rem;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.narrow input {
+  width: 6rem;
+}
+fieldset {
+  border: 0;
+  border-top: 1px solid var(--ink);
+  padding-top: 1rem;
+}
+legend {
+  float: left;
+  padding: 0;
+  width: 100%;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+legend + * {
+  clear: both;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 8rem 10rem auto;
+  align-items: end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 52rem) {
+  .workspace {
+    display: block;
+  }
+  .workspace > header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+  }
+  .workspace > header .primary {
+    order: 1;
+    width: 100%;
+  }
+  .workspace > header .plain {
+    padding: 0;
+  }
+  .workspace > nav {
+    padding: 0.75rem 1.25rem;
+  }
+  /* A strip to swipe through, so the agreement itself starts on the first screen. */
+  .workspace > nav ul {
+    display: flex;
+    margin: 0 -1.25rem;
+    padding: 0 0.5rem 4px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  .workspace > nav li {
+    flex: 0 0 17rem;
+    scroll-snap-align: center;
+  }
+  .workspace > main {
+    padding-top: 1.75rem;
+  }
+  .columns,
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .row label:first-child {
+    grid-column: 1 / -1;
+  }
+  .callout {
+    display: block;
+  }
+  .callout button {
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 26rem) {
+  .workspace > header .wordmark {
+    font-size: 0.9rem;
+    line-height: 1.2;
+    max-width: 7.5rem;
+  }
+}

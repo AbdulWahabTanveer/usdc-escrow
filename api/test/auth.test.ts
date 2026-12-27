@@ -2,7 +2,8 @@ import { accounts, deploy } from '@usdc-escrow/contracts/local';
 import { getAddress } from 'viem';
 import type { SiweMessage } from 'viem/siwe';
 import { afterAll, beforeAll, expect, test } from 'vitest';
-import { postSignIn, siweMessage, startApp, type TestApp } from './harness.js';
+import { startApp, type TestApp } from './harness.js';
+import { postSignIn, siweMessage } from './user.js';
 
 const { client, stranger } = accounts;
 let app: TestApp;

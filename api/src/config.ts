@@ -1,5 +1,5 @@
-import { isAddress, type Address } from 'viem';
 import { z } from 'zod';
+import { address } from './schemas.js';
 
 const flag = z.enum(['true', 'false']).transform((v) => v === 'true');
 
@@ -15,7 +15,7 @@ const schema = z
     TRUST_PROXY: z.coerce.number().int().min(0).default(0),
     RPC_URL: z.url().default('http://127.0.0.1:8547'),
     CHAIN_ID: z.coerce.number().default(31337),
-    ESCROW_ADDRESS: z.custom<Address>((v) => typeof v === 'string' && isAddress(v), 'not an address'),
+    ESCROW_ADDRESS: address,
     ESCROW_DEPLOY_BLOCK: z.coerce.number().int().min(0).default(0),
     CONFIRMATIONS: z.coerce.number().int().min(1).default(12),
     POLL_INTERVAL_MS: z.coerce.number().default(4000),

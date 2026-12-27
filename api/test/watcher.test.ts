@@ -2,14 +2,8 @@ import { accounts } from '@usdc-escrow/contracts/local';
 import { escrowAbi } from '@usdc-escrow/contracts/abi';
 import { encodeFunctionData, type Hex } from 'viem';
 import { afterAll, beforeAll, expect, test } from 'vitest';
-import {
-  CONFIRMATIONS,
-  draftBody,
-  startApp,
-  type AgreementView,
-  type TestApp,
-  type User,
-} from './harness.js';
+import { CONFIRMATIONS, draftBody, startApp, type TestApp } from './harness.js';
+import type { AgreementView, User } from './user.js';
 
 let app: TestApp;
 let client: User;

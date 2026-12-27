@@ -47,7 +47,7 @@ class AppModule {
 
 export async function createApp(config: Config): Promise<NestExpressApplication> {
   const app = await NestFactory.create<NestExpressApplication>(AppModule.with(config), {
-    logger: config.NODE_ENV === 'test' ? ['fatal'] : ['log', 'warn', 'error', 'fatal'],
+    logger: config.NODE_ENV === 'test' ? ['fatal'] : ['warn', 'error', 'fatal'],
   });
   app.set('trust proxy', config.TRUST_PROXY);
   app.set('json replacer', (_: string, value: unknown) =>
