@@ -1,0 +1,4 @@
+package-lock.json
+contracts/abi/
+*.md
+docs/

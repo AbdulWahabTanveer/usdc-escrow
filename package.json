@@ -1,0 +1,35 @@
+{
+  "name": "usdc-escrow",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "contracts",
+    "api",
+    "web"
+  ],
+  "scripts": {
+    "demo": "npm run build && node scripts/demo.ts",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "prettier --check . && eslint . && npm run lint -w contracts",
+    "typecheck": "npm run typecheck --workspaces && tsc -p scripts",
+    "pretest": "npm run build",
+    "test": "npm test --workspaces --if-present",
+    "test:contracts": "npm test -w contracts",
+    "test:api": "npm test -w api"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-solidity": "^2.5.0",
+    "solhint": "^6.1.0",
+    "typescript": "6.0",
+    "typescript-eslint": "^8.77.0"
+  }
+}
