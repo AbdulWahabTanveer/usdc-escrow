@@ -15,7 +15,9 @@
   "scripts": {
     "demo": "npm run build && node scripts/demo.ts",
     "build": "npm run build --workspaces --if-present",
+    "prelint": "npm run build",
     "lint": "prettier --check . && eslint . && npm run lint -w contracts",
+    "pretypecheck": "npm run build",
     "typecheck": "npm run typecheck --workspaces && tsc -p scripts",
     "pretest": "npm run build",
     "test": "npm test --workspaces --if-present",
